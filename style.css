@@ -1,0 +1,184 @@
+:root{
+    --bg-color: hsl(235, 18%, 26%);
+    --card-bg: hsl(0, 0%, 100%);
+    --muted: hsl(231, 11%, 63%);
+    --text-dark: hsl(234, 12%, 14%);
+    --btn-color: hsl(235, 20%, 18%);
+    --accent: hsl(4, 85%, 63%);
+    --input-border: hsl(231, 11%, 86%);
+}
+
+@font-face { font-family: 'Roboto-Bold'; font-weight: 700; src: url(./assets/fonts/Roboto-Bold.ttf) format("truetype"); }
+@font-face { font-family: 'Roboto-Regular'; font-weight: 400; src: url(./assets/fonts/Roboto-Regular.ttf) format("truetype"); }
+
+/* Reset + base */
+*{ box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body{
+    font-family: 'Roboto-Regular', sans-serif;
+    background: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    justify-items: center;
+    padding: 2rem 0;
+    min-height: 150vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Card */
+.Form-section{
+    width: min(420px, 92%);
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    box-shadow: none; /* mobile keeps flat look in screenshot */
+}
+
+/* Illustration (mobile: top banner) */
+.responsive-img{
+    width: 100%;
+    display: block;
+    height: auto;
+    object-fit: cover;
+}
+
+/* Content area */
+.Form-container{
+    padding: 1.75rem 1.5rem 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: var(--text-dark);
+}
+
+.Form-container h1{
+    font-family: Roboto-Bold, sans-serif;
+    font-size: 2.25rem; /* ~36px on mobile visual */
+    line-height: 1.05;
+    color: hsl(235, 12%, 18%);
+}
+
+.Form-container p{
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.Form-container ul{ 
+    list-style: none; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 0.75rem; 
+    padding: 0; 
+    margin: 0; 
+}
+.Form-container li{ 
+    display:flex; 
+    align-items:center; 
+    gap:0.75rem; 
+    color: hsl(234,12%,34%); 
+    font-size: 0.95rem; 
+}
+.Form-container li::before{ 
+    content: ""; 
+    width: 22px; 
+    height: 22px; 
+    background: url("./assets/images/icon-list.svg") no-repeat center; 
+    background-size: contain; 
+    flex-shrink:0;
+}
+
+/* Form */
+.Form-container form{ 
+    display:flex; 
+    flex-direction:column; 
+    gap:0.75rem; 
+    margin-top: 0.75rem; 
+    width:100%; 
+}
+
+.Form-container form label{ 
+    font-family: Roboto-Bold, sans-serif; 
+    font-size: 0.85rem; 
+    color: hsl(235,12%,18%); 
+}
+
+.Form-container form input{
+    width:100%;
+    padding: 0.95rem 1rem;
+    border-radius: 8px;
+    border: 1.5px solid var(--input-border);
+    font-size: 1rem;
+    color: hsl(234,12%,24%);
+    background: #fff;
+}
+.Form-container form input::placeholder{ 
+    color: hsl(0,0%,58%);
+}
+
+.Form-container form button{
+    width:100%;
+    padding: 0.95rem 1rem;
+    border-radius: 12px;
+    background: var(--btn-color);
+    color: #fff;
+    border: none;
+    font-family: Roboto-Bold, sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.06) inset;
+}
+.Form-container form button:hover{ 
+    background: var(--accent);
+}
+
+
+/* ===== Desktop layout ===== */
+
+
+@media (min-width: 769px){
+    body{ 
+        align-items: center; 
+        padding: 4rem;
+    }
+    .Form-section{
+        width: min(920px, 94%);
+        max-width: 920px;
+        border-radius: 24px;
+        display: flex;
+        flex-direction: row;
+        overflow: visible;
+        box-shadow: 0 20px 40px rgba(11,13,19,0.35);
+    }
+
+    /* Left content area */
+    .Form-container{
+        flex: 1 1 52%;
+        padding: 3.25rem 3rem 3.25rem 3.5rem;
+    }
+    .Form-container h1{ font-size: 3.5rem; }
+    .Form-container p{ font-size: 1rem; }
+    .Form-container ul{ gap: 1rem; }
+    .Form-container li::before{ width: 20px; height: 20px; }
+
+    /* Right illustration area */
+    .responsive-img{
+        flex: 0 0 48%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+        border-top-right-radius: 20px;
+        border-bottom-right-radius: 20px;
+    }
+
+    /* Form width and spacing on desktop */
+    .Form-container form{ max-width: 360px; }
+    .Form-container form input{ font-size: 1rem; }
+    .Form-container form button{ max-width: 360px; }
+}
